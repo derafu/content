@@ -55,19 +55,19 @@ final class SearchEngineTest extends TestCase
         $this->assertSame('doc-1', $results[0]['id']);
     }
 
-    /** @return iterable<string, array{string}> */
+    /** @return iterable<string, array{string, string}> */
     public static function invalidResultMaps(): iterable
     {
-        yield 'positional list' => ['results_item_list'];
-        yield 'numeric field name' => ['results_item_numeric_key'];
+        yield 'positional list' => ['results_item_list', 'results.0.0'];
+        yield 'numeric field name' => ['results_item_numeric_key', 'results.0.7'];
     }
 
     #[DataProvider('invalidResultMaps')]
-    public function testResultRecordsMustHaveStringKeys(string $scenario): void
+    public function testResultRecordsMustHaveStringKeys(string $scenario, string $path): void
     {
         $engine = new SearchEngine(self::$server->url() . '/?scenario=' . $scenario . '&text=%s');
         $this->expectException(SearchUpstreamException::class);
-        $this->expectExceptionMessage('The key "results.0" must be of type map, array given.');
+        $this->expectExceptionMessage('The key "' . $path . '" must be of type string key, int given.');
 
         $engine->query('guide');
     }

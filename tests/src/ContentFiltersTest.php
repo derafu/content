@@ -128,8 +128,10 @@ final class ContentFiltersTest extends TestCase
             $this->assertInstanceOf(TranslatableInterface::class, $exception);
             $this->assertSame(400, $exception->getCode());
             $this->assertInstanceOf(TypeMismatchException::class, $exception->getPrevious());
-            $this->assertStringContainsString('content request filters', $exception->getMessage());
-            $this->assertStringContainsString('map, array given.', $exception->getMessage());
+            $this->assertStringContainsString(
+                'The value at "123" of content request filters must be of type string key, int given.',
+                $exception->getMessage()
+            );
         }
     }
 }

@@ -108,11 +108,11 @@ final class AcademyTestParsingTest extends TestCase
             ],
             'a question that is a positional list' => [
                 '{"questions": [["question text"]]}',
-                'The key "questions.0" must be of type map, array given.',
+                'The key "questions.0.0" must be of type string key, int given.',
             ],
             'a question with a numeric field name' => [
                 '{"questions": [{"id": "q1", "7": "extra"}]}',
-                'The key "questions.0" must be of type map, array given.',
+                'The key "questions.0.7" must be of type string key, int given.',
             ],
             'a question id that is not a text' => [
                 '{"questions": [{"id": 1}]}',
@@ -148,11 +148,11 @@ final class AcademyTestParsingTest extends TestCase
             ],
             'an option that is a positional list' => [
                 '{"questions": [{"options": [["answer text"]]}]}',
-                'The key "questions.0.options.0" must be of type map, array given.',
+                'The key "questions.0.options.0.0" must be of type string key, int given.',
             ],
             'an option with a numeric field name' => [
                 '{"questions": [{"options": [{"id": "a", "7": "extra"}]}]}',
-                'The key "questions.0.options.0" must be of type map, array given.',
+                'The key "questions.0.options.0.7" must be of type string key, int given.',
             ],
             'an option id that is not a text' => [
                 '{"questions": [{"options": [{"id": 1}]}]}',

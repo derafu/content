@@ -104,7 +104,7 @@ final class ContentConfigTest extends TestCase
         ]);
 
         $this->expectException(TranslatableInvalidArgumentException::class);
-        $this->expectExceptionMessage('The key "' . $section . '" must be of type map, array given.');
+        $this->expectExceptionMessage('The key "' . $section . '.123" must be of type string key, int given.');
 
         $config->{$section}();
     }

@@ -188,9 +188,9 @@ final class DocsOpenApiTest extends TestCase
         );
     }
 
-    #[TestWith(['numeric-root'])]
-    #[TestWith(['list-root'])]
-    public function testAnInvalidRootIdentifiesItsDocument(string $name): void
+    #[TestWith(['numeric-root', 123])]
+    #[TestWith(['list-root', 0])]
+    public function testAnInvalidRootIdentifiesItsDocument(string $name, int $key): void
     {
         try {
             $this->doc($name)->openapiSpec();
@@ -199,7 +199,10 @@ final class DocsOpenApiTest extends TestCase
             $this->assertInstanceOf(TranslatableInterface::class, $exception);
             $this->assertInstanceOf(TypeMismatchException::class, $exception->getPrevious());
             $this->assertStringStartsWith('The OpenAPI document of "' . $name . '" is not valid:', $exception->getMessage());
-            $this->assertStringContainsString('map, array given.', $exception->getMessage());
+            $this->assertStringContainsString(
+                'The value at "' . $key . '" of OpenAPI ' . $name . ' must be of type string key, int given.',
+                $exception->getMessage()
+            );
         }
     }
 }

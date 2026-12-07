@@ -35,17 +35,17 @@ final class OpenAiCompatibleLlmClientTest extends TestCase
     /** @return iterable<string, array{string, string}> */
     public static function invalidResponseMaps(): iterable
     {
-        yield 'choice is a positional list' => ['chat_choice_list', 'choices.0'];
-        yield 'choice has a numeric field' => ['chat_choice_numeric_key', 'choices.0'];
-        yield 'message is a positional list' => ['chat_message_list', 'choices.0.message'];
-        yield 'message has a numeric field' => ['chat_message_numeric_key', 'choices.0.message'];
+        yield 'choice is a positional list' => ['chat_choice_list', 'choices.0.0'];
+        yield 'choice has a numeric field' => ['chat_choice_numeric_key', 'choices.0.7'];
+        yield 'message is a positional list' => ['chat_message_list', 'choices.0.message.0'];
+        yield 'message has a numeric field' => ['chat_message_numeric_key', 'choices.0.message.7'];
     }
 
     #[DataProvider('invalidResponseMaps')]
     public function testChoicesAndMessagesMustHaveStringKeys(string $scenario, string $path): void
     {
         $this->expectException(SearchUpstreamException::class);
-        $this->expectExceptionMessage('The key "' . $path . '" must be of type map, array given.');
+        $this->expectExceptionMessage('The key "' . $path . '" must be of type string key, int given.');
 
         $this->client($scenario)->query('guide');
     }
