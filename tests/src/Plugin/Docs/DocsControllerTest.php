@@ -132,7 +132,7 @@ final class DocsControllerTest extends TestCase
         // Sidebar is present (default sidebarPath: true) with both
         // top-level docs and the nested child listed.
         $this->assertStringContainsString(
-            '<nav class="col-md-3 col-lg-2 d-md-block bg-light">',
+            '<nav class="col-md-3 col-lg-2 d-md-block bg-body-tertiary">',
             $html
         );
         $this->assertStringContainsString('Home', $html);
@@ -509,7 +509,7 @@ final class DocsControllerTest extends TestCase
         // area) is unrelated and still present, so assert on the specific
         // sidebar markup rather than the reused Bootstrap class alone.
         $this->assertStringNotContainsString(
-            '<nav class="col-md-3 col-lg-2 d-md-block bg-light">',
+            '<nav class="col-md-3 col-lg-2 d-md-block bg-body-tertiary">',
             $html
         );
         $this->assertStringContainsString('<main class="col-12">', $html);

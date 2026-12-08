@@ -89,8 +89,8 @@
 
     {% if doc.metadata('openapi') %}
         <div id="swagger-ui" class="mb-4"></div>
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@latest/swagger-ui.css">
-        <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@latest/swagger-ui-bundle.js"></script>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.36.0/swagger-ui.css">
+        <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.36.0/swagger-ui-bundle.js"></script>
         <style>
             /* Remove the text-shadow that causes the blurry effect */
             #swagger-ui code[class*=language-],
@@ -100,6 +100,14 @@
             }
         </style>
         <script>
+            // Swagger UI has its own dark mode (`dark-mode` on the html): it follows
+            // the mode of Bootstrap (`data-bs-theme`), also when the page changes it.
+            (() => {
+                const html = document.documentElement;
+                const follow = () => html.classList.toggle('dark-mode', html.dataset.bsTheme === 'dark');
+                follow();
+                new MutationObserver(follow).observe(html, {attributes: true, attributeFilter: ['data-bs-theme']});
+            })();
             SwaggerUIBundle({
                 url: "{{ doc.metadata('openapi') }}",
                 dom_id: '#swagger-ui',
